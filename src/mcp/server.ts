@@ -129,8 +129,6 @@ export class McpServer extends EventEmitter {
     // console.log('[MCP] Setting transport send method');
     this.transportSend = sender;
     
-    // Now that we have a transport send method, publish our initial lists
-    this.publishInitialLists();
   }
 
   // Unified message sending method
@@ -225,8 +223,6 @@ export class McpServer extends EventEmitter {
           // console.log('[MCP] Processing initialize request');
           // Tools are registered automatically in toolsService constructor
           playerState = stateService.getPlayerState(session.id);
-          // Notification Issue https://github.com/orgs/modelcontextprotocol/discussions/76
-          stateService.emit('TOOLS_CHANGED', { playerId: playerState?.player_id});
           // According to the MCP protocol specification 2025-03-26
           return {
             jsonrpc: '2.0',
